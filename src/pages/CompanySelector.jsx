@@ -40,6 +40,14 @@ const COMPANIES = [
     ],
   },
   {
+    id: 'atlas',
+    name: 'Atlas',
+    tagline: 'AI builder for Shopify stores, pages and offers',
+    logoLetter: 'A',
+    color: '#0a1620',
+    badge: 'User flows only',
+  },
+  {
     id: 'wize',
     name: 'Wize',
     tagline: '',

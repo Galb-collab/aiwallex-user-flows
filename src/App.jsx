@@ -220,9 +220,19 @@ import { MercuryReimbursements } from './pages/mercury/MercuryReimbursements'
 import { MercuryACHConfirmation } from './pages/mercury/MercuryACHConfirmation'
 import { MercurySettingsIndex } from './pages/mercury/MercurySettingsIndex'
 
+import { AtlasProvider } from './pages/atlas/AtlasUI'
+import { AtlasLogin } from './pages/atlas/AtlasLogin'
+import { AtlasFunnel, AtlasFunnelStore, AtlasFunnelProducts, AtlasFunnelDesign } from './pages/atlas/AtlasFunnel'
+import { AtlasHome } from './pages/atlas/AtlasHome'
+import { AtlasBuilder } from './pages/atlas/AtlasBuilder'
+import { AtlasPages } from './pages/atlas/AtlasPages'
+import { AtlasProjects, AtlasProject } from './pages/atlas/AtlasProjects'
+import { AtlasOffers, AtlasNewBundle, AtlasBundleEditor, AtlasCartUpsellEditor } from './pages/atlas/AtlasOffers'
+import { AtlasIntegrations, AtlasRefer, AtlasComingSoon, AtlasSettingsPage } from './pages/atlas/AtlasMisc'
+
 function CompanyGate() {
   const { company } = useParams()
-  if (company !== 'airwallex' && company !== 'revolut' && company !== 'mercury' && company !== 'wize') {
+  if (company !== 'airwallex' && company !== 'revolut' && company !== 'mercury' && company !== 'wize' && company !== 'atlas') {
     return <Navigate to="/" replace />
   }
   return (
@@ -238,6 +248,7 @@ function FlowRouteGuard() {
   const isRevolutFlow = pathname.includes('/flow/revolut')
   const isMercuryFlow = pathname.includes('/flow/mercury')
   const isWizeFlow = pathname.includes('/flow/wize')
+  const isAtlasFlow = pathname.includes('/flow/atlas')
   if (company === COMPANY.REVOLUT && !isRevolutFlow) {
     return <Navigate to={basePath()} replace />
   }
@@ -245,6 +256,9 @@ function FlowRouteGuard() {
     return <Navigate to={basePath()} replace />
   }
   if (company === COMPANY.WIZE && !isWizeFlow) {
+    return <Navigate to={basePath()} replace />
+  }
+  if (company === COMPANY.ATLAS && !isAtlasFlow) {
     return <Navigate to={basePath()} replace />
   }
   return <Outlet />
@@ -296,6 +310,29 @@ function App() {
           <Route path="revolut-accounting-software" element={<RevolutAccountingSoftware />} />
           <Route path="revolut-card-selection" element={<RevolutCardSelection />} />
           <Route path="revolut-card-request" element={<RevolutCardRequest />} />
+          <Route element={<AtlasProvider />}>
+            <Route path="atlas-login" element={<AtlasLogin />} />
+            <Route path="atlas-funnel" element={<AtlasFunnel />}>
+              <Route index element={<Navigate to="store" replace />} />
+              <Route path="store" element={<AtlasFunnelStore />} />
+              <Route path="products" element={<AtlasFunnelProducts />} />
+              <Route path="design" element={<AtlasFunnelDesign />} />
+            </Route>
+            <Route path="atlas-home" element={<AtlasHome />} />
+            <Route path="atlas-builder" element={<AtlasBuilder />} />
+            <Route path="atlas-pages" element={<AtlasPages />} />
+            <Route path="atlas-projects" element={<AtlasProjects />} />
+            <Route path="atlas-projects/:projectId" element={<AtlasProject />} />
+            <Route path="atlas-offers" element={<AtlasOffers />} />
+            <Route path="atlas-bundles/new" element={<AtlasNewBundle />} />
+            <Route path="atlas-bundles/editor/:bundleId" element={<AtlasBundleEditor />} />
+            <Route path="atlas-cart-upsell-editor" element={<AtlasCartUpsellEditor />} />
+            <Route path="atlas-integrations" element={<AtlasIntegrations />} />
+            <Route path="atlas-settings" element={<AtlasSettingsPage />} />
+            <Route path="atlas-refer" element={<AtlasRefer />} />
+            <Route path="atlas-tutorial" element={<AtlasComingSoon title="Tutorial" subtitle="Learn to build with Atlas, step by step." coming="Short videos that walk through building a store, a page and an offer." />} />
+            <Route path="atlas-whats-new" element={<AtlasComingSoon title="What's new" subtitle="Everything new in Atlas, as it ships." coming="Notes on each Atlas update, newest first." />} />
+          </Route>
           <Route path="mercury-landing" element={<MercuryLanding />} />
           <Route path="mercury-login" element={<MercuryLogin />} />
           <Route path="mercury-signup" element={<MercurySignupFlow />}>

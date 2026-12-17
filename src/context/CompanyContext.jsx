@@ -8,6 +8,7 @@ export const COMPANY = {
   REVOLUT: 'revolut',
   MERCURY: 'mercury',
   WIZE: 'wize',
+  ATLAS: 'atlas',
 }
 
 export const COMPANY_INFO = {
@@ -37,11 +38,17 @@ export const COMPANY_INFO = {
     primaryColor: '#7CB342',
     logoUrl: '/wize-logo.png',
   },
+  [COMPANY.ATLAS]: {
+    name: 'Atlas',
+    displayName: 'Atlas',
+    logoLetter: 'A',
+    primaryColor: '#0a1620',
+  },
 }
 
 export function CompanyProvider({ children }) {
   const { company } = useParams()
-  const validCompany = [COMPANY.AIRWALLEX, COMPANY.REVOLUT, COMPANY.MERCURY, COMPANY.WIZE].includes(company)
+  const validCompany = [COMPANY.AIRWALLEX, COMPANY.REVOLUT, COMPANY.MERCURY, COMPANY.WIZE, COMPANY.ATLAS].includes(company)
     ? company
     : COMPANY.AIRWALLEX
 

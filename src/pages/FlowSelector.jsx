@@ -57,13 +57,27 @@ const MERCURY_FLOWS = [
   { path: '/flow/mercury-reimbursements', icon: '💰', title: 'Reimbursements', description: 'Manage team expense reimbursements.' },
 ]
 
+// Atlas flows (mapped in ATLAS_FLOW_MAPPING.md)
+const ATLAS_FLOWS = [
+  { path: '/flow/atlas-login', icon: '🔐', title: 'Login / sign up', description: 'No passwords: Continue with Google or email → 6-digit code (use 123456). New accounts go to the setup funnel.' },
+  { path: '/flow/atlas-funnel/store', icon: '🧭', title: 'Setup funnel', description: 'Step 1 Shopify store (new $1/month or connect) → Step 2 pick a product (ideas by category, paste a link) → Step 3 store design → build.' },
+  { path: '/flow/atlas-home', icon: '🏠', title: 'Home', description: 'Chat builder: describe a store, product page, pre-sell page, bundle or cart upsell. Revenue, merchant leaderboard, milestones.' },
+  { path: '/flow/atlas-builder?type=Product+page&new=1', icon: '🛠', title: 'Store Builder', description: 'Page editor with Atlas chat: select elements, edit by chat, desktop/mobile, placeholder-claims review, publish (needs a plan).' },
+  { path: '/flow/atlas-pages', icon: '📄', title: 'Pages library', description: 'Live, drafts, building, failed. Filter by type and store; continue editing, preview, duplicate, delete.' },
+  { path: '/flow/atlas-projects', icon: '🗂', title: 'Projects', description: 'Brand research files → extract or generate personas and angles to build pages from.' },
+  { path: '/flow/atlas-offers?setup=scale', icon: '📦', title: 'Offers', description: 'Bundles and cart upsells (Scale plan + connected store): new bundle, bundle editor with A/B versions, cart drawer editor.' },
+  { path: '/flow/atlas-integrations', icon: '🔌', title: 'Integrations', description: 'Connect or disconnect Shopify, add theme extensions for bundles and cart upsells.' },
+  { path: '/flow/atlas-settings', icon: '⚙', title: 'Settings & plans', description: 'Profile, billing & credits, usage. Free / Launch / Scale plans, credit tiers, yearly pricing, top-ups.' },
+  { path: '/flow/atlas-refer', icon: '🤝', title: 'Refer & earn', description: '30% recurring for 12 months, referral link.' },
+]
+
 const WIZE_FLOWS = []
 
 export function FlowSelector() {
   const navigate = useNavigate()
   const { flowPath, basePath, info, company } = useCompany()
   const [viewMode, setViewMode] = useState('thumbnails') // 'thumbnails' | 'list'
-  const flows = company === COMPANY.AIRWALLEX ? AIRWALLEX_FLOWS : company === COMPANY.REVOLUT ? REVOLUT_FLOWS : company === COMPANY.MERCURY ? MERCURY_FLOWS : company === COMPANY.WIZE ? WIZE_FLOWS : []
+  const flows = company === COMPANY.AIRWALLEX ? AIRWALLEX_FLOWS : company === COMPANY.REVOLUT ? REVOLUT_FLOWS : company === COMPANY.MERCURY ? MERCURY_FLOWS : company === COMPANY.WIZE ? WIZE_FLOWS : company === COMPANY.ATLAS ? ATLAS_FLOWS : []
   const hasFlows = flows.length > 0
 
   return (
